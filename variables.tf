@@ -7,6 +7,11 @@ Required:
     - name
 Optional:
     - group
+    - timeouts (block):
+        - create (optional)
+        - delete (optional)
+        - read (optional)
+        - update (optional)
 EOT
 
   type = map(object({
@@ -14,6 +19,12 @@ EOT
     kubernetes_fleet_id   = string
     name                  = string
     group                 = optional(string)
+    timeouts = optional(object({
+      create = optional(string)
+      delete = optional(string)
+      read   = optional(string)
+      update = optional(string)
+    }))
   }))
 }
 
